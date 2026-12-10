@@ -1,0 +1,66 @@
+{
+  "kind": "throne-route-profile",
+  "v": 1,
+  "name": "China Blocked",
+  "default_outbound": "direct",
+  "rules": [
+    {
+      "type": "custom",
+      "action": "hijack-dns",
+      "name": "Route DNS",
+      "protocol": "dns"
+    },
+    {
+      "type": "custom",
+      "action": "route",
+      "name": "UU Remote domains direct",
+      "outbound": "direct",
+      "domain_suffix": [
+        "uuyc.163.com",
+        "nie.163.com",
+        "uuyc.res.netease.com"
+      ]
+    },
+    {
+      "type": "custom",
+      "action": "route",
+      "name": "UU Remote apps direct",
+      "outbound": "direct",
+      "process_name": [
+        "GameViewer.exe",
+        "GameViewerServer.exe",
+        "GameViewerHealthd.exe"
+      ]
+    },
+    {
+      "type": "custom",
+      "action": "route",
+      "name": "RustDesk domains direct",
+      "outbound": "direct",
+      "domain_suffix": [
+        "rustdesk.com"
+      ]
+    },
+    {
+      "type": "custom",
+      "action": "route",
+      "name": "RustDesk apps direct",
+      "outbound": "direct",
+      "process_name": [
+        "RustDesk.exe",
+        "RustDesk",
+        "rustdesk"
+      ]
+    },
+    {
+      "type": "custom",
+      "action": "route",
+      "name": "China-blocked sites via proxy",
+      "outbound": "proxy",
+      "rule_set": [
+        "geosite-gfw",
+        "geosite-greatfire"
+      ]
+    }
+  ]
+}
