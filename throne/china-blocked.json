@@ -52,10 +52,11 @@
     {
       "type": "custom",
       "action": "route",
-      "name": "cfnb-next direct",
+      "name": "Cloudflare direct",
       "outbound": "direct",
-      "process_name": [
-        "cfnb-next"
+      "rule_set": [
+        "geoip-cloudflare",
+        "geosite-cloudflare"
       ]
     },
     {
