@@ -57,6 +57,12 @@ the `Routing` tab of `Routing Settings`).
   Cloudflare IP tests (and any other Cloudflare traffic) bypass the proxy — including the `curl`
   subprocess it spawns for bandwidth tests. In the China Blocked profile Cloudflare IPs are
   already direct by default; this rule makes it explicit and keeps it working under other profiles.
+- **Custom lists** (`custom/direct.list`, `custom/proxy.list`): inlined into rules 6–7
+  ("Custom direct" / "Custom proxy") by `throne/sync-custom-rules.py`. Throne can't reference the
+  `.list` files directly — sing-box remote rule-sets need `.srs`/`.json`, not Clash classical text —
+  so the domains are copied into the profile. To update: edit the `.list` files on GitHub, run
+  `python3 throne/sync-custom-rules.py`, commit, push, then refresh the profile in Throne. The
+  custom rules sit above Cloudflare (mirroring Mihomo's L2 > L3), so your custom domains win.
 - UU Remote and RustDesk are P2P-first: after NAT traversal the media stream goes peer-to-peer,
   which is **direct by default** in this profile anyway; the domain rules cover the
   signaling/relay phase. RustDesk ports, if you ever want port-based rules: TCP 21115–21119,
