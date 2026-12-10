@@ -53,6 +53,9 @@ the `Routing` tab of `Routing Settings`).
   package, supervised by `uuyc.service`), RustDesk as `rustdesk`. On Windows the names differ
   (UU Remote: `GameViewer.exe` etc.; RustDesk: `RustDesk.exe`) — add those if you reuse this
   profile there.
+- **cfnb-next** (Cloudflare IP tool): pinned direct via `process_name: cfnb-next`. Its venv runs
+  a uniquely-named interpreter copy (`.venv/bin/cfnb-next`) so sing-box sees a unique process
+  name; `run.sh` and the cron entry use it. Other `python3` processes are unaffected.
 - UU Remote and RustDesk are P2P-first: after NAT traversal the media stream goes peer-to-peer,
   which is **direct by default** in this profile anyway; the domain rules cover the
   signaling/relay phase. RustDesk ports, if you ever want port-based rules: TCP 21115–21119,

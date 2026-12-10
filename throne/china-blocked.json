@@ -52,6 +52,15 @@
     {
       "type": "custom",
       "action": "route",
+      "name": "cfnb-next direct",
+      "outbound": "direct",
+      "process_name": [
+        "cfnb-next"
+      ]
+    },
+    {
+      "type": "custom",
+      "action": "route",
       "name": "China-blocked sites via proxy",
       "outbound": "proxy",
       "rule_set": [
