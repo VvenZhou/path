@@ -27,9 +27,8 @@
       "name": "UU Remote apps direct",
       "outbound": "direct",
       "process_name": [
-        "GameViewer.exe",
-        "GameViewerServer.exe",
-        "GameViewerHealthd.exe"
+        "uuyc",
+        "uuyc_server"
       ]
     },
     {
@@ -47,8 +46,7 @@
       "name": "RustDesk apps direct",
       "outbound": "direct",
       "process_name": [
-        "rustdesk",
-        "RustDesk.exe"
+        "rustdesk"
       ]
     },
     {
