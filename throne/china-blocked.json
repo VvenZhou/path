@@ -47,9 +47,8 @@
       "name": "RustDesk apps direct",
       "outbound": "direct",
       "process_name": [
-        "RustDesk.exe",
-        "RustDesk",
-        "rustdesk"
+        "rustdesk",
+        "RustDesk.exe"
       ]
     },
     {
