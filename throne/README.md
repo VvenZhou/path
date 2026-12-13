@@ -16,8 +16,9 @@ Rules are checked **top to bottom, first match wins**:
 | 6 | Custom direct | your `custom/direct.list` | Direct |
 | 7 | Custom proxy | your `custom/proxy.list` | Proxy |
 | 8 | Cloudflare | Cloudflare IPs + domains | Direct |
-| 9 | China-blocked sites | `geosite-gfw`, `geosite-greatfire` | Proxy |
-| 10 | China direct | `geoip-cn`, `geosite-cn`, `geosite-geolocation-cn` | Direct |
+| 9 | Ads block | Throne's ad filter list (`throne-adblocksingbox`) | Blocked |
+| 10 | China-blocked sites | `geosite-gfw`, `geosite-greatfire` | Proxy |
+| 11 | China direct | `geoip-cn`, `geosite-cn`, `geosite-geolocation-cn` | Direct |
 | — | Everything else | — | **Proxy** |
 
 ## Import
@@ -34,7 +35,7 @@ Turn on `Routing Settings` → `Updates` → `Routing profiles auto update` to k
 **One-click:** copy the line below, press `Ctrl+V` in Throne's main window, then pick the profile under `Routing`:
 
 ```text
-throne://route/eyJraW5kIjoidGhyb25lLXJvdXRlLXByb2ZpbGUiLCJ2IjoxLCJuYW1lIjoiQ2hpbmEgQmxvY2tlZCIsImRlZmF1bHRfb3V0Ym91bmQiOiJwcm94eSIsInJ1bGVzIjpbeyJ0eXBlIjoiY3VzdG9tIiwiYWN0aW9uIjoiaGlqYWNrLWRucyIsIm5hbWUiOiJSb3V0ZSBETlMiLCJwcm90b2NvbCI6ImRucyJ9LHsidHlwZSI6ImN1c3RvbSIsImFjdGlvbiI6InJvdXRlIiwibmFtZSI6IlVVIFJlbW90ZSBkb21haW5zIGRpcmVjdCIsIm91dGJvdW5kIjoiZGlyZWN0IiwiZG9tYWluX3N1ZmZpeCI6WyJ1dXljLjE2My5jb20iLCJuaWUuMTYzLmNvbSIsInV1eWMucmVzLm5ldGVhc2UuY29tIl19LHsidHlwZSI6ImN1c3RvbSIsImFjdGlvbiI6InJvdXRlIiwibmFtZSI6IlVVIFJlbW90ZSBhcHBzIGRpcmVjdCIsIm91dGJvdW5kIjoiZGlyZWN0IiwicHJvY2Vzc19uYW1lIjpbInV1eWMiLCJ1dXljX3NlcnZlciJdfSx7InR5cGUiOiJjdXN0b20iLCJhY3Rpb24iOiJyb3V0ZSIsIm5hbWUiOiJSdXN0RGVzayBkb21haW5zIGRpcmVjdCIsIm91dGJvdW5kIjoiZGlyZWN0IiwiZG9tYWluX3N1ZmZpeCI6WyJydXN0ZGVzay5jb20iXX0seyJ0eXBlIjoiY3VzdG9tIiwiYWN0aW9uIjoicm91dGUiLCJuYW1lIjoiUnVzdERlc2sgYXBwcyBkaXJlY3QiLCJvdXRib3VuZCI6ImRpcmVjdCIsInByb2Nlc3NfbmFtZSI6WyJydXN0ZGVzayJdfSx7InR5cGUiOiJjdXN0b20iLCJhY3Rpb24iOiJyb3V0ZSIsIm5hbWUiOiJDdXN0b20gZGlyZWN0Iiwib3V0Ym91bmQiOiJkaXJlY3QiLCJkb21haW5fc3VmZml4IjpbImFzdXNnby5jb20iXX0seyJ0eXBlIjoiY3VzdG9tIiwiYWN0aW9uIjoicm91dGUiLCJuYW1lIjoiQ3VzdG9tIHByb3h5Iiwib3V0Ym91bmQiOiJwcm94eSIsImRvbWFpbiI6WyJ5YWNkLmhhaXNoYW4ubWUiLCJ5YWNkLm1ldGFjdWJleC5vbmUiLCJkLm1ldGFjdWJleC5vbmUiLCJtZXRhY3ViZXguZ2l0aHViLmlvIiwibWV0YWN1YmV4ZC5wYWdlcy5kZXYiLCJib2FyZC56YXNoLnJ1bi5wbGFjZSIsImlwdjQucGluZzAuY2MiLCJpcHY2LnBpbmcwLmNjIiwiaXAtc2Nhbi5hZHNwb3dlci5uZXQiXSwiZG9tYWluX3N1ZmZpeCI6WyJzdXBlcnRvcC5jbyIsImhrLmNoaW5hbW9iaWxlLmNvbSIsIm1ldGF0cmFkZXI0LmNvbSIsIm1ldGF0cmFkZXI1LmNvbSIsImR1YW5na3MuY29tIiwiZHVhbmd2cHMuY29tIiwidGVhLmNvZGVzIiwidGlnZXJzZWN1cml0aWVzLmNvbSIsIml0aWdlci5jb20iLCJpdGlnZXJncm93dGguY29tIiwiaXRpZ2VyZ3Jvd3RoYS5jb20iLCJpdGlnZXJ1cC5jb20iLCJ0aW5hbWluZC5jb20iLCJjb2RlaXVtLmNvbSIsImltbWVyc2l2ZXRyYW5zbGF0ZS5jb20iLCJicm93c2Vyc2Nhbi5uZXQiLCJlZG5zLmlwLWFwaS5jb20iLCJkbnNsZWFrdGVzdC5jb20iLCJkbnNsZWFrLmNvbSIsImRuc2NoZWNrLnRvb2xzIiwiYWRkci50b29scyIsImV4cHJlc3N2cG4uY29tIiwibm9yZHZwbi5jb20iLCJzdXJmc2hhcmsuY29tIiwic3VyZnNoYXJrZG5zLmNvbSIsImlwbGVhay5uZXQiLCJpcGNoZWNrLmluZyIsInBlcmZlY3QtcHJpdmFjeS5jb20iLCJicm93c2VybGVha3MuY29tIiwiYnJvd3NlcmxlYWtzLm9yZyIsImJyb3dzZXJsZWFrcy5uZXQiLCJ2cG51bmxpbWl0ZWQuY29tIiwid2hvZXIubmV0Iiwid2hycS5uZXQiLCJhc3RyaWxsLmNvbSIsImFzdHJpbGwub3JnIiwiZG5zbGVhay5hc24yNDcubmV0IiwicGl4ZWxzY2FuLm5ldCIsImlwYXBpLmNvIiwidnZlbi51cy5jaSIsInZ2ZW4uNDIxMDI0Ny54eXoiLCJmc2Nsb3VkLmFwcCJdfSx7InR5cGUiOiJjdXN0b20iLCJhY3Rpb24iOiJyb3V0ZSIsIm5hbWUiOiJDbG91ZGZsYXJlIGRpcmVjdCIsIm91dGJvdW5kIjoiZGlyZWN0IiwicnVsZV9zZXQiOlsiZ2VvaXAtY2xvdWRmbGFyZSIsImdlb3NpdGUtY2xvdWRmbGFyZSJdfSx7InR5cGUiOiJjdXN0b20iLCJhY3Rpb24iOiJyb3V0ZSIsIm5hbWUiOiJDaGluYS1ibG9ja2VkIHNpdGVzIHZpYSBwcm94eSIsIm91dGJvdW5kIjoicHJveHkiLCJydWxlX3NldCI6WyJnZW9zaXRlLWdmdyIsImdlb3NpdGUtZ3JlYXRmaXJlIl19LHsidHlwZSI6ImN1c3RvbSIsImFjdGlvbiI6InJvdXRlIiwibmFtZSI6IkNoaW5hIGRpcmVjdCIsIm91dGJvdW5kIjoiZGlyZWN0IiwicnVsZV9zZXQiOlsiZ2VvaXAtY24iLCJnZW9zaXRlLWNuIiwiZ2Vvc2l0ZS1nZW9sb2NhdGlvbi1jbiJdfV19
+throne://route/eyJraW5kIjoidGhyb25lLXJvdXRlLXByb2ZpbGUiLCJ2IjoxLCJuYW1lIjoiQ2hpbmEgQmxvY2tlZCIsImRlZmF1bHRfb3V0Ym91bmQiOiJwcm94eSIsInJ1bGVzIjpbeyJ0eXBlIjoiY3VzdG9tIiwiYWN0aW9uIjoiaGlqYWNrLWRucyIsIm5hbWUiOiJSb3V0ZSBETlMiLCJwcm90b2NvbCI6ImRucyJ9LHsidHlwZSI6ImN1c3RvbSIsImFjdGlvbiI6InJvdXRlIiwibmFtZSI6IlVVIFJlbW90ZSBkb21haW5zIGRpcmVjdCIsIm91dGJvdW5kIjoiZGlyZWN0IiwiZG9tYWluX3N1ZmZpeCI6WyJ1dXljLjE2My5jb20iLCJuaWUuMTYzLmNvbSIsInV1eWMucmVzLm5ldGVhc2UuY29tIl19LHsidHlwZSI6ImN1c3RvbSIsImFjdGlvbiI6InJvdXRlIiwibmFtZSI6IlVVIFJlbW90ZSBhcHBzIGRpcmVjdCIsIm91dGJvdW5kIjoiZGlyZWN0IiwicHJvY2Vzc19uYW1lIjpbInV1eWMiLCJ1dXljX3NlcnZlciJdfSx7InR5cGUiOiJjdXN0b20iLCJhY3Rpb24iOiJyb3V0ZSIsIm5hbWUiOiJSdXN0RGVzayBkb21haW5zIGRpcmVjdCIsIm91dGJvdW5kIjoiZGlyZWN0IiwiZG9tYWluX3N1ZmZpeCI6WyJydXN0ZGVzay5jb20iXX0seyJ0eXBlIjoiY3VzdG9tIiwiYWN0aW9uIjoicm91dGUiLCJuYW1lIjoiUnVzdERlc2sgYXBwcyBkaXJlY3QiLCJvdXRib3VuZCI6ImRpcmVjdCIsInByb2Nlc3NfbmFtZSI6WyJydXN0ZGVzayJdfSx7InR5cGUiOiJjdXN0b20iLCJhY3Rpb24iOiJyb3V0ZSIsIm5hbWUiOiJDdXN0b20gZGlyZWN0Iiwib3V0Ym91bmQiOiJkaXJlY3QiLCJkb21haW5fc3VmZml4IjpbImFzdXNnby5jb20iXX0seyJ0eXBlIjoiY3VzdG9tIiwiYWN0aW9uIjoicm91dGUiLCJuYW1lIjoiQ3VzdG9tIHByb3h5Iiwib3V0Ym91bmQiOiJwcm94eSIsImRvbWFpbiI6WyJ5YWNkLmhhaXNoYW4ubWUiLCJ5YWNkLm1ldGFjdWJleC5vbmUiLCJkLm1ldGFjdWJleC5vbmUiLCJtZXRhY3ViZXguZ2l0aHViLmlvIiwibWV0YWN1YmV4ZC5wYWdlcy5kZXYiLCJib2FyZC56YXNoLnJ1bi5wbGFjZSIsImlwdjQucGluZzAuY2MiLCJpcHY2LnBpbmcwLmNjIiwiaXAtc2Nhbi5hZHNwb3dlci5uZXQiXSwiZG9tYWluX3N1ZmZpeCI6WyJzdXBlcnRvcC5jbyIsImhrLmNoaW5hbW9iaWxlLmNvbSIsIm1ldGF0cmFkZXI0LmNvbSIsIm1ldGF0cmFkZXI1LmNvbSIsImR1YW5na3MuY29tIiwiZHVhbmd2cHMuY29tIiwidGVhLmNvZGVzIiwidGlnZXJzZWN1cml0aWVzLmNvbSIsIml0aWdlci5jb20iLCJpdGlnZXJncm93dGguY29tIiwiaXRpZ2VyZ3Jvd3RoYS5jb20iLCJpdGlnZXJ1cC5jb20iLCJ0aW5hbWluZC5jb20iLCJjb2RlaXVtLmNvbSIsImltbWVyc2l2ZXRyYW5zbGF0ZS5jb20iLCJicm93c2Vyc2Nhbi5uZXQiLCJlZG5zLmlwLWFwaS5jb20iLCJkbnNsZWFrdGVzdC5jb20iLCJkbnNsZWFrLmNvbSIsImRuc2NoZWNrLnRvb2xzIiwiYWRkci50b29scyIsImV4cHJlc3N2cG4uY29tIiwibm9yZHZwbi5jb20iLCJzdXJmc2hhcmsuY29tIiwic3VyZnNoYXJrZG5zLmNvbSIsImlwbGVhay5uZXQiLCJpcGNoZWNrLmluZyIsInBlcmZlY3QtcHJpdmFjeS5jb20iLCJicm93c2VybGVha3MuY29tIiwiYnJvd3NlcmxlYWtzLm9yZyIsImJyb3dzZXJsZWFrcy5uZXQiLCJ2cG51bmxpbWl0ZWQuY29tIiwid2hvZXIubmV0Iiwid2hycS5uZXQiLCJhc3RyaWxsLmNvbSIsImFzdHJpbGwub3JnIiwiZG5zbGVhay5hc24yNDcubmV0IiwicGl4ZWxzY2FuLm5ldCIsImlwYXBpLmNvIiwidnZlbi51cy5jaSIsInZ2ZW4uNDIxMDI0Ny54eXoiLCJmc2Nsb3VkLmFwcCJdfSx7InR5cGUiOiJjdXN0b20iLCJhY3Rpb24iOiJyb3V0ZSIsIm5hbWUiOiJDbG91ZGZsYXJlIGRpcmVjdCIsIm91dGJvdW5kIjoiZGlyZWN0IiwicnVsZV9zZXQiOlsiZ2VvaXAtY2xvdWRmbGFyZSIsImdlb3NpdGUtY2xvdWRmbGFyZSJdfSx7InR5cGUiOiJjdXN0b20iLCJhY3Rpb24iOiJyZWplY3QiLCJuYW1lIjoiQWRzIGJsb2NrIiwibm9fZHJvcCI6dHJ1ZSwicnVsZV9zZXQiOlsidGhyb25lLWFkYmxvY2tzaW5nYm94Il19LHsidHlwZSI6ImN1c3RvbSIsImFjdGlvbiI6InJvdXRlIiwibmFtZSI6IkNoaW5hLWJsb2NrZWQgc2l0ZXMgdmlhIHByb3h5Iiwib3V0Ym91bmQiOiJwcm94eSIsInJ1bGVfc2V0IjpbImdlb3NpdGUtZ2Z3IiwiZ2Vvc2l0ZS1ncmVhdGZpcmUiXX0seyJ0eXBlIjoiY3VzdG9tIiwiYWN0aW9uIjoicm91dGUiLCJuYW1lIjoiQ2hpbmEgZGlyZWN0Iiwib3V0Ym91bmQiOiJkaXJlY3QiLCJydWxlX3NldCI6WyJnZW9pcC1jbiIsImdlb3NpdGUtY24iLCJnZW9zaXRlLWdlb2xvY2F0aW9uLWNuIl19XX0
 ```
 
 **Manual:** paste the contents of `china-blocked.json` into `Routing` → `Import`.
@@ -46,7 +47,8 @@ throne://route/eyJraW5kIjoidGhyb25lLXJvdXRlLXByb2ZpbGUiLCJ2IjoxLCJuYW1lIjoiQ2hpb
 | Domain | Expected |
 |--------|----------|
 | `youtube.com` | Proxy |
-| `baidu.com` | Direct (rule 10 — `geosite-cn`) |
+| `baidu.com` | Direct (rule 11 — `geosite-cn`) |
+| `doubleclick.net` | Blocked (ads) |
 | `asusgo.com` | Direct (custom) |
 | `supertop.co` | Proxy (custom) |
 | `rustdesk.com` | Direct |
@@ -55,7 +57,7 @@ throne://route/eyJraW5kIjoidGhyb25lLXJvdXRlLXByb2ZpbGUiLCJ2IjoxLCJuYW1lIjoiQ2hpb
 
 **Routing basics**
 - First match wins; anything unmatched goes Proxy (black-list base — `default_outbound` is `proxy`).
-- The Direct rules (2–6, 8, 10) form the black-list. Rule 10 keeps mainland China — domains **and** IP space, via `geoip-cn` / `geosite-cn` / `geosite-geolocation-cn`, the same sets the official *Bypass China* profile uses — Direct; anything else that isn't listed goes through the proxy. It sits last so the GFW rule (9) still wins on any CN∩blocked overlap — blocked sites must go Proxy.
+- The Direct rules (2–6, 8, 11) form the black-list. Rule 11 keeps mainland China — domains **and** IP space, via `geoip-cn` / `geosite-cn` / `geosite-geolocation-cn`, the same sets the official *Bypass China* profile uses — Direct; anything else that isn't listed goes through the proxy. It sits last so the GFW rule (10) still wins on any CN∩blocked overlap — blocked sites must go Proxy.
 - Domain rules work in every mode. The two *app* rules (3 and 5) only apply in **TUN mode** — the only mode where Throne can see the process.
 
 **Your custom lists**
@@ -69,6 +71,10 @@ throne://route/eyJraW5kIjoidGhyb25lLXJvdXRlLXByb2ZpbGUiLCJ2IjoxLCJuYW1lIjoiQ2hpb
 
 **Cloudflare** (rule 8)
 - Kept Direct so tools like cfnb-next measure the real direct path. With the black-list base the rule is what actually keeps Cloudflare off the proxy default — it also keeps working if you switch profiles.
+
+**Ads block** (rule 9)
+- Rejects domains on Throne's ad filter list (`throne-adblocksingbox`, from [217heidai/adblockfilters](https://github.com/217heidai/adblockfilters)) — the same list Throne's built-in *Adblock* toggle uses. It sits after the bypasses and before the China rules, so ads are blocked whether or not they are also CN/GFW-listed. `no_drop` stops ad-heavy pages from stalling on SYN retries.
+- Independent of Throne's *Adblock* menu toggle — use either; turning both on just adds a harmless duplicate reject rule.
 
 **Good to know**
 - UU Remote & RustDesk stream peer-to-peer, so the media is Direct anyway; the domain rules only cover login/signaling.

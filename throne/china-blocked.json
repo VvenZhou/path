@@ -131,6 +131,15 @@
     },
     {
       "type": "custom",
+      "action": "reject",
+      "name": "Ads block",
+      "no_drop": true,
+      "rule_set": [
+        "throne-adblocksingbox"
+      ]
+    },
+    {
+      "type": "custom",
       "action": "route",
       "name": "China-blocked sites via proxy",
       "outbound": "proxy",
