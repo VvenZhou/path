@@ -121,16 +121,6 @@
     },
     {
       "type": "custom",
-      "action": "route",
-      "name": "Cloudflare direct",
-      "outbound": "direct",
-      "rule_set": [
-        "geoip-cloudflare",
-        "geosite-cloudflare"
-      ]
-    },
-    {
-      "type": "custom",
       "action": "reject",
       "name": "Ads block",
       "no_drop": true,
@@ -146,6 +136,16 @@
       "rule_set": [
         "geosite-gfw",
         "geosite-greatfire"
+      ]
+    },
+    {
+      "type": "custom",
+      "action": "route",
+      "name": "Cloudflare direct",
+      "outbound": "direct",
+      "rule_set": [
+        "geoip-cloudflare",
+        "geosite-cloudflare"
       ]
     },
     {
