@@ -135,7 +135,7 @@
       "name": "Ads block",
       "no_drop": true,
       "rule_set": [
-        "throne-adblocksingbox"
+        "geosite-category-ads-all"
       ]
     },
     {
